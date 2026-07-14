@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holographic Profile Display</title>
+    <style>
+        /* CSS cho phong cách Cyberpunk/Holographic */
+        body {
+            font-family: 'Share Tech Mono', monospace; /* Font công nghệ */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            /* Nền tối sâu cho hiệu ứng Hologram */
+            background-color: #050a0e;
+            color: #00ffff; /* Màu Cyan Neon cho Hologram */
+            overflow: hidden;
+        }
+
+        /* Container chứa màn hình hiển thị */
+        .hologram-display {
+            width: 500px;
+            height: 400px;
+            position: relative;
+            padding: 30px;
+            
+            /* Tạo hiệu ứng phát sáng mờ ảo 3D */
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.7);
+            border: 2px solid #00ffff;
+            background: rgba(0, 0, 0, 0.5);
+            
+            /* Hiệu ứng xoay 3D nhẹ nhàng liên tục */
+            transform: perspective(1000px) rotateX(10deg) rotateY(0deg);
+            animation: pulse-glow 4s infinite alternate, subtle-float 10s ease-in-out infinite;
+        }
+        
+        /* Hiệu ứng Scanline (đường quét ngang) để tăng tính công nghệ */
+        .hologram-display::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                #050a0e 0%,
+                #00ffff 1px,
+                #050a0e 2px,
+                #050a0e 4px
+            );
+            opacity: 0.15;
+            pointer-events: none;
+            animation: scanline 6s linear infinite;
+        }
+
+        /* Tiêu đề/Trạng thái */
+        .status-bar {
+            text-align: right;
+            font-size: 0.8em;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px #00ffff;
+            animation: glitch-text 0.5s infinite alternate;
+        }
+
+        .main-header {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ccff00; /* Màu Neon Lime làm điểm nhấn */
+            text-shadow: 0 0 10px #ccff00;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.5);
+            padding-bottom: 5px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Hiển thị Dữ liệu */
+        .data-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .data-list-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            border-left: 3px solid #00ffff;
+            padding-left: 10px;
+            
+            /* Hiệu ứng chuyển động nhẹ */
+            animation: move-in 0.8s ease-out;
+        }
+        
+        .item-label {
+            color: #00ffff;
+            font-weight: normal;
+            letter-spacing: 0.05em;
+        }
+
+        .item-value {
+            color: #ccff00;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ccff00;
+        }
+        
+        .value-religion {
+             color: #ff00ff; /* Màu Magenta cho Tôn giáo */
+             font-weight: bold;
+             text-shadow: 0 0 5px #ff00ff;
+        }
+
+        /* KEYFRAMES (Các hiệu ứng chuyển động và Glitch) */
+
+        /* 1. Nhấp nháy ánh sáng (Glow) */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 50px rgba(0, 255, 255, 0.7); opacity: 1; }
+            50% { box-shadow: 0 0 60px rgba(0, 255, 255, 0.9), 0 0 10px rgba(204, 255, 0, 0.5); opacity: 0.9; }
+            100% { box-shadow: 0 0 50px rgba(0, 255, 255, 0.7); opacity: 1; }
+        }
+
+        /* 2. Trôi nhẹ nhàng (Floating) */
+        @keyframes subtle-float {
+            0% { transform: perspective(1000px) rotateX(10deg) translateY(0px); }
+            50% { transform: perspective(1000px) rotateX(10deg) translateY(-5px); }
+            100% { transform: perspective(1000px) rotateX(10deg) translateY(0px); }
+        }
+        
+        /* 3. Hiệu ứng Glitch trên Text */
+        @keyframes glitch-text {
+            0% { transform: translateX(0); color: #00ffff; }
+            33% { transform: translateX(3px) skewX(-1deg); color: #ff00ff; }
+            66% { transform: translateX(-3px) skewX(2deg); color: #ccff00; }
+            100% { transform: translateX(0); color: #00ffff; }
+        }
+        
+        /* 4. Hiệu ứng Scanline (Đường quét) */
+        @keyframes scanline {
+            0% { background-position: 0% 0; }
+            100% { background-position: 0% 100%; }
+        }
+        
+        /* 5. Fade In */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes move-in {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="hologram-display">
+        <div class="status-bar">STATUS: ONLINE / DATA SECURE</div>
+
+        <div class="main-header">LƯƠNG TRIỀU QUỐC VĨ</div>
+        
+        <ul class="data-list">
+            <li class="data-list-item" style="animation-delay: 0.1s;">
+                <span class="item-label">[ACCESS LEVEL]</span>
+                <span class="item-value">CYBER SECURITY</span>
+            </li>
+            
+            <li class="data-list-item" style="animation-delay: 0.2s;">
+                <span class="item-label">[DATE OF BIRTH]</span>
+                <span class="item-value">19/05/2004</span>
+            </li>
+            
+            <li class="data-list-item" style="animation-delay: 0.3s;">
+                <span class="item-label">[LOCATION]</span>
+                <span class="item-value">CÀ MAU</span>
+            </li>
+            
+            <li class="data-list-item" style="animation-delay: 0.4s;">
+                <span class="item-label">[EDUCATION]</span>
+                <span class="item-value">SINH VIÊN</span>
+            </li>
+
+            <li class="data-list-item" style="animation-delay: 0.5s;">
+                <span class="item-label">[RELIGION]</span>
+                <span class="item-value value-religion">PHẬT GIÁO</span>
+            </li>
+            
+            <li class="data-list-item" style="animation-delay: 0.6s;">
+                <span class="item-label">[NET ASSET (EST)]</span>
+                <span class="item-value">không tiền:))))</span>
+            </li>
+        </ul>
+    </div>
+
+</body>
+</html>
